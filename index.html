@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторная работа 10</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        width: 700px;
+        margin: 20px auto;
+        background-color: #f0f0f0;
+      }
+      .blok {
+        background-color: white;
+        border: 1px solid #999;
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+      #spisok li {
+        padding: 4px;
+      }
+      input {
+        display: block;
+        margin-bottom: 10px;
+        padding: 4px;
+        border: 1px solid #999;
+      }
+      #privet {
+        margin-top: 10px;
+        font-weight: bold;
+        color: green;
+      }
+      #box {
+        width: 80px;
+        height: 80px;
+        background-color: orange;
+        position: relative;
+        margin-top: 10px;
+      }
+      #skrytyi {
+        display: none;
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #dff;
+      }
+      .karta {
+        display: inline-block;
+        width: 150px;
+        padding: 10px;
+        margin: 5px;
+        border: 1px solid #666;
+        text-align: center;
+      }
+      .aktiv {
+        background-color: yellow;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="zagolovok">Лабораторная работа №10</h1>
+
+    <div class="blok">
+      <h2>Задание 1. Список дел</h2>
+      <ul id="spisok">
+        <li>Сделать лабораторную</li>
+        <li>Сходить в магазин</li>
+        <li>Прочитать лекцию</li>
+        <li>Позвонить маме</li>
+        <li>Заполнить отчёт</li>
+      </ul>
+      <button id="knopka1">Нажми меня</button>
+    </div>
+
+    <div class="blok">
+      <h2>Задание 2. Форма</h2>
+      <form id="forma">
+        <label>Имя</label>
+        <input type="text" id="imya" />
+        <label>Пароль</label>
+        <input type="password" id="parol" />
+        <button type="submit" id="knopka2">Отправить</button>
+      </form>
+      <div id="privet"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        var dobavleno = false;
+
+        $("#knopka1").click(function () {
+          $("#zagolovok").text("Заголовок изменён с помощью jQuery");
+
+          if (dobavleno == false) {
+            $("#spisok").append("<li>Изучить jQuery</li>");
+            dobavleno = true;
+          }
+
+          $("#spisok li:odd").css("background-color", "gray");
+          $("#spisok li:even").css("background-color", "white");
+        });
+
+        $("#imya").blur(function () {
+          var znachenie = $(this).val();
+          if (znachenie == "") {
+            $(this).css("border", "2px solid red");
+          } else {
+            $(this).css("border", "1px solid #999");
+          }
+        });
+
+        $("#forma").submit(function (e) {
+          e.preventDefault();
+
+          var imya = $("#imya").val();
+          if (imya == "") {
+            $("#imya").css("border", "2px solid red");
+            $("#privet").text("");
+          } else {
+            $("#privet").text("Привет, " + imya + "!");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
